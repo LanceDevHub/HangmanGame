@@ -3,8 +3,6 @@ package org.example;
 import java.util.Random;
 import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
 
     static final String STAGE0 = """
@@ -94,12 +92,55 @@ public class Main {
     };
 
     static boolean checkIfWon(StringBuilder word) {
-        if (word.toString().contains("_")) {
-            return false;
-        } else {
-            return true;
+        return !word.toString().contains("_");
+
+    }
+
+    static String generateRandomWord(Random random) {
+        int amountWords = WORDS.length;
+        int randomIdx = random.nextInt(0, amountWords);
+        return WORDS[randomIdx];
+    }
+
+    static StringBuilder generateWordState(String word) {
+        StringBuilder wordState = new StringBuilder();
+        int amountLetters = word.length();
+        wordState.repeat("_", amountLetters);
+        return wordState;
+    }
+
+    static StringBuilder guessIt(String word, StringBuilder wordState, Scanner scanner) {
+        // num of occurrences
+        int occurrences = 0;
+        boolean pickedAgain = false;
+        char guess;
+        StringBuilder newWordState = new StringBuilder(wordState.toString());
+
+        // Guess it
+        System.out.print("\nWhats your guess?: ");
+        guess = scanner.next().charAt(0);
+
+        // logic loop
+        for (int i = 0; i < word.length(); i++) {
+
+            if (wordState.substring(i).contains(Character.toString(guess))) {
+                pickedAgain = true;
+                break;
+            } else if (word.charAt(i) == guess) {
+                occurrences++;
+                newWordState.setCharAt(i, guess);
+            }
         }
 
+        if (pickedAgain) {
+            System.out.println("Letter included but you already picked it...\n");
+        } else if (occurrences == 0) {
+            System.out.println("Letter not included...\n");
+        } else {
+            System.out.println("Letter included!\n");
+        }
+
+        return newWordState;
     }
 
 
@@ -107,66 +148,45 @@ public class Main {
 
         Random random = new Random();
         Scanner scanner = new Scanner(System.in);
-        StringBuilder wordState = new StringBuilder("");
+
+        StringBuilder wordState;
+        StringBuilder newWordState;
         char guess;
+        int occurrences;
+        String randomWord;
         int currentStage = 0;
         boolean won = false;
         boolean pickedAgain = false;
-
         // All stages
         String[] hangmanStages = {STAGE0, STAGE1, STAGE2, STAGE3, STAGE4, STAGE5, STAGE6};
 
         // get a random word
-        int amountWords = WORDS.length;
-        int randomIdx = random.nextInt(0, amountWords);
-        String randomWord = WORDS[randomIdx];
+        randomWord = generateRandomWord(random);
 
-        // print the random word
+        // print the random word - activate/deactivate for debug
         // System.out.println(randomWord);
 
+        // Welcome Message
         System.out.println("========= Welcome to HANGMAN in Java =========");
         System.out.println("You will have 6 tries to find the unknown word");
 
-        // print the unknow word
-        int amountLetters = randomWord.length();
-        wordState.repeat("_", amountLetters);
+        // Hidden word state
+        wordState = generateWordState(randomWord);
 
+        // Main loop
         while (currentStage < 6 && !won) {
-
-
+            // Current state of Game
             System.out.println("Current stage:\n" + hangmanStages[currentStage]);
             System.out.println("Word to guess: " + wordState);
 
+            newWordState = guessIt(randomWord, wordState, scanner);
 
-            // Guess it
-            System.out.print("\nWhats your guess?: ");
-            guess = scanner.next().charAt(0);
-
-            // num of occurrences
-            int occurrences = 0;
-            for (int i = 0; i < randomWord.length(); i++) {
-
-                if (wordState.substring(i).contains(Character.toString(guess))) {
-                    pickedAgain = true;
-                    break;
-                } else if (randomWord.charAt(i) == guess) {
-                    occurrences++;
-                    wordState.setCharAt(i, guess);
-                }
+            if (newWordState.toString().contentEquals(wordState)) {
+                currentStage++;
             }
 
-            if (pickedAgain) {
-                System.out.println("Letter included but you already picked it...\n");
-                currentStage++;
-                pickedAgain = false;
-            } else if (occurrences == 0) {
-                System.out.println("Letter not included...\n");
-                currentStage++;
-            } else {
-                System.out.println("Letter included!\n");
-            }
+            wordState = newWordState;
             won = checkIfWon(wordState);
-
         }
 
         if (!won) {
