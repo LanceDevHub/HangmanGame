@@ -1,6 +1,7 @@
 package org.example;
 
 public class HangmanDrawer {
+    // ASCII art representing each stage of the hangman
     private static final String STAGE0 = """
                   +---------+
                   |         |
@@ -73,10 +74,13 @@ public class HangmanDrawer {
                   |
               ____|____
             """;
-    private final String[] hangmanStages = {STAGE0, STAGE1, STAGE2, STAGE3, STAGE4, STAGE5, STAGE6};
 
+    // Store all stages in order for easy access
+    private static final String[] HANGMAN_STAGES = {STAGE0, STAGE1, STAGE2, STAGE3, STAGE4, STAGE5, STAGE6};
+
+    // Print the current hangman stage
     public void printStage(int stage) {
-        System.out.println("Current stage:\n" + hangmanStages[stage]);
+        System.out.println("Current stage:\n" + HANGMAN_STAGES[stage]);
     }
 
 

@@ -4,10 +4,12 @@ import java.util.Scanner;
 
 
 public class HangmanGame {
+    // Helper classes for word generation, drawing the hangman and user input
     private final WordGenerator wordGenerator= new WordGenerator();
     private final HangmanDrawer hangmanDrawer = new HangmanDrawer();
     private final Scanner scanner = new Scanner(System.in);
 
+    // Current game state
     private StringBuilder hiddenWord;
     private int currentStage = 0;
     private boolean won = false;
@@ -19,6 +21,7 @@ public class HangmanGame {
     }
 
     private StringBuilder generateWordState() {
+        // Create a hidden version of the word (e.g. "apple" -> "_____")
         StringBuilder wordState = new StringBuilder();
         int amountLetters = randomWord.length();
         wordState.repeat("_", amountLetters);
@@ -30,10 +33,11 @@ public class HangmanGame {
         boolean pickedAgain = false;
         char guess;
 
-        // Guess it
+        // Ask the player for a letter
         System.out.print("\nWhats your guess?: ");
         guess = scanner.next().charAt(0);
 
+        // Check whether the guessed letter is contained in the word
         for (int i = 0; i < randomWord.length(); i++) {
 
             if (hiddenWord.charAt(i) == guess) {
@@ -45,10 +49,12 @@ public class HangmanGame {
             }
         }
 
+        // Advance the hangman if the guess was incorrect
         if (occurrences == 0 && !pickedAgain) {
             currentStage++;
         }
 
+        // Inform the player about the result of the guess
         if (pickedAgain) {
             System.out.println("Letter included but you already picked it...\n");
         } else if (occurrences == 0) {
@@ -61,18 +67,20 @@ public class HangmanGame {
 
 
     public void start() {
+        // Select a random word for the current game
         randomWord = wordGenerator.generateRandomWord();
 
-        // Welcome Message
+        // Print welcome message
         System.out.println("========= Welcome to HANGMAN in Java =========");
         System.out.println("You will have 6 tries to find the unknown word");
 
-        // print the random word - activate/deactivate for debug
+        // Uncomment for debugging
         // System.out.println(randomWord);
 
-        // Hidden word state
+        // Create the hidden word (e.g. "______")
         hiddenWord = generateWordState();
 
+        // Main game loop
         while (currentStage < 6 && !won) {
             hangmanDrawer.printStage(currentStage);
             System.out.println("Word to guess: " + hiddenWord);
@@ -81,6 +89,7 @@ public class HangmanGame {
             won = checkIfWon();
         }
 
+        // Print the final result
         if (!won) {
             System.out.println("Sorry you lost...");
             hangmanDrawer.printStage(currentStage);
