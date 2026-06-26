@@ -16,7 +16,8 @@ public class WordGenerator {
             "keyboard"
     };
 
-    public String generateRandomWord(Random random) {
+    public String generateRandomWord() {
+        Random random = new Random();
         int amountWords = WORDS.length;
         int randomIdx = random.nextInt(0, amountWords);
         return WORDS[randomIdx];

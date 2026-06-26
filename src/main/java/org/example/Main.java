@@ -60,7 +60,7 @@ public class Main {
 
     static void main() {
 
-        Random random = new Random();
+
         Scanner scanner = new Scanner(System.in);
         WordGenerator wordGenerator= new WordGenerator();
         HangmanDrawer hangmanDrawer = new HangmanDrawer();
@@ -75,7 +75,7 @@ public class Main {
         boolean pickedAgain = false;
         // All stages
         // get a random word
-        randomWord = wordGenerator.generateRandomWord(random);
+        randomWord = wordGenerator.generateRandomWord();
 
         // print the random word - activate/deactivate for debug
         // System.out.println(randomWord);
