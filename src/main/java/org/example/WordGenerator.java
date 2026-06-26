@@ -3,7 +3,7 @@ package org.example;
 import java.util.Random;
 
 public class WordGenerator {
-    static final String[] WORDS = {
+    private static final String[] WORDS = {
             "elephant",
             "computer",
             "mountain",

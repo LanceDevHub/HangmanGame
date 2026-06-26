@@ -5,78 +5,7 @@ import java.util.Scanner;
 
 public class Main {
 
-    static final String STAGE0 = """
-                  +---------+
-                  |         |
-                  |        \s
-                  |        \s
-                  |        \s
-                  |        \s
-                  |
-              ____|____
-            """;
 
-    static final String STAGE1 = """
-                  +---------+
-                  |         |
-                  |         O
-                  |        \s
-                  |        \s
-                  |        \s
-                  |
-              ____|____
-            """;
-    static final String STAGE2 = """
-                  +---------+
-                  |         |
-                  |         O
-                  |         |
-                  |         |
-                  |        \s
-                  |
-              ____|____
-            """;
-    static final String STAGE3 = """
-                  +---------+
-                  |         |
-                  |         O
-                  |        /|
-                  |         |
-                  |        \s
-                  |
-              ____|____
-            
-            """;
-    static final String STAGE4 = """
-                  +---------+
-                  |         |
-                  |         O
-                  |        /|\\
-                  |         |
-                  |        \s
-                  |
-              ____|____
-            """;
-    static final String STAGE5 = """
-                  +---------+
-                  |         |
-                  |         O
-                  |        /|\\
-                  |         |
-                  |        /
-                  |
-              ____|____
-            """;
-    static final String STAGE6 = """
-                  +---------+
-                  |         |
-                  |         O
-                  |        /|\\
-                  |         |
-                  |        / \\
-                  |
-              ____|____
-            """;
 
 
 
@@ -134,6 +63,7 @@ public class Main {
         Random random = new Random();
         Scanner scanner = new Scanner(System.in);
         WordGenerator wordGenerator= new WordGenerator();
+        HangmanDrawer hangmanDrawer = new HangmanDrawer();
 
         StringBuilder wordState;
         StringBuilder newWordState;
@@ -144,8 +74,6 @@ public class Main {
         boolean won = false;
         boolean pickedAgain = false;
         // All stages
-        String[] hangmanStages = {STAGE0, STAGE1, STAGE2, STAGE3, STAGE4, STAGE5, STAGE6};
-
         // get a random word
         randomWord = wordGenerator.generateRandomWord(random);
 
@@ -162,7 +90,7 @@ public class Main {
         // Main loop
         while (currentStage < 6 && !won) {
             // Current state of Game
-            System.out.println("Current stage:\n" + hangmanStages[currentStage]);
+            hangmanDrawer.printStage(currentStage);
             System.out.println("Word to guess: " + wordState);
 
             newWordState = guessIt(randomWord, wordState, scanner);
@@ -177,6 +105,7 @@ public class Main {
 
         if (!won) {
             System.out.println("Sorry you lost...");
+            hangmanDrawer.printStage(currentStage);
             System.out.println("The word was: " + randomWord);
         } else {
             System.out.println("Good job. You won!");
