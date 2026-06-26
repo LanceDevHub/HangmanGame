@@ -8,13 +8,13 @@ public class HangmanGame {
     private final HangmanDrawer hangmanDrawer = new HangmanDrawer();
     private final Scanner scanner = new Scanner(System.in);
 
-    private StringBuilder wordState;
+    private StringBuilder hiddenWord;
     private int currentStage = 0;
-    private boolean won = false;;
+    private boolean won = false;
     private String randomWord;
 
     private boolean checkIfWon() {
-        return !wordState.toString().contains("_");
+        return !hiddenWord.toString().contains("_");
 
     }
 
@@ -36,12 +36,12 @@ public class HangmanGame {
 
         for (int i = 0; i < randomWord.length(); i++) {
 
-            if (wordState.charAt(i) == guess) {
+            if (hiddenWord.charAt(i) == guess) {
                 pickedAgain = true;
                 break;
             } else if (randomWord.charAt(i) == guess) {
                 occurrences++;
-                wordState.setCharAt(i, guess);
+                hiddenWord.setCharAt(i, guess);
             }
         }
 
@@ -71,11 +71,11 @@ public class HangmanGame {
         // System.out.println(randomWord);
 
         // Hidden word state
-        wordState = generateWordState();
+        hiddenWord = generateWordState();
 
         while (currentStage < 6 && !won) {
             hangmanDrawer.printStage(currentStage);
-            System.out.println("Word to guess: " + wordState);
+            System.out.println("Word to guess: " + hiddenWord);
 
             guessIt();
             won = checkIfWon();
