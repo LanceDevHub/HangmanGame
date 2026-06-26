@@ -78,29 +78,14 @@ public class Main {
               ____|____
             """;
 
-    static final String[] WORDS = {
-                "elephant",
-                "computer",
-                "mountain",
-                "library",
-                "chocolate",
-                "airplane",
-                "umbrella",
-                "adventure",
-                "treasure",
-                "keyboard"
-    };
+
 
     static boolean checkIfWon(StringBuilder word) {
         return !word.toString().contains("_");
 
     }
 
-    static String generateRandomWord(Random random) {
-        int amountWords = WORDS.length;
-        int randomIdx = random.nextInt(0, amountWords);
-        return WORDS[randomIdx];
-    }
+
 
     static StringBuilder generateWordState(String word) {
         StringBuilder wordState = new StringBuilder();
@@ -148,6 +133,7 @@ public class Main {
 
         Random random = new Random();
         Scanner scanner = new Scanner(System.in);
+        WordGenerator wordGenerator= new WordGenerator();
 
         StringBuilder wordState;
         StringBuilder newWordState;
@@ -161,7 +147,7 @@ public class Main {
         String[] hangmanStages = {STAGE0, STAGE1, STAGE2, STAGE3, STAGE4, STAGE5, STAGE6};
 
         // get a random word
-        randomWord = generateRandomWord(random);
+        randomWord = wordGenerator.generateRandomWord(random);
 
         // print the random word - activate/deactivate for debug
         // System.out.println(randomWord);
