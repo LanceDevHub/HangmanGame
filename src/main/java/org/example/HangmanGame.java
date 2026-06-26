@@ -36,7 +36,7 @@ public class HangmanGame {
 
         for (int i = 0; i < randomWord.length(); i++) {
 
-            if (wordState.substring(i).contains(Character.toString(guess))) {
+            if (wordState.charAt(i) == guess) {
                 pickedAgain = true;
                 break;
             } else if (randomWord.charAt(i) == guess) {
